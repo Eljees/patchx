@@ -80,3 +80,10 @@ Deferred features and open questions. Draft: patchx is still being shaped, and a
 - FastAPI-style: the user defines rules and schemas in a YAML config (for example whether the commit message is optional or exists at all), and commands are defined in config rather than embedded in files.
 - patchx becomes a plugin host: commands can call external libraries for precision and customisation.
 - Stance (2026-12-18): patchx stays flexible and minimal. A mandatory service, schema and router layer in every project would be heavy and risks the MCP problem of tools prefilling the context window, so repo-specific additions must be opt-in. Re-runnable checks and investigations lean towards tests and GitHub Actions, not patchx.
+
+## Anchor drift handling (idea, 2026-12-08)
+- When the lines an AI cites as an anchor differ from the actual lines, patchx shows a byte-similarity score and a diff between the cited and actual lines.
+- It flags only when they drift (silent when they match), then asks whether to continue (y/n).
+- A --force/-f flag skips the prompt. Not recommended.
+- Needs a test set so false positives can be measured.
+- Unproven: the claim that context-based edits reduce retry loops is shallow and has not been demonstrated.
