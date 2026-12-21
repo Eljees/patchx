@@ -75,3 +75,8 @@ Deferred features and open questions. Draft: patchx is still being shaped, and a
 - SKIPPED should carry a reason: already applied, anchor not found, or NEW contains OLD. Seen in use: a replace printed COMMIT_ONLY then SKIPPED while the edit and commit did land, and the output did not say why.
 - Landing line at the end of a run: commit hash, pushed or not (with git one-line reason if not), files touched. Same idea as the health-check end-of-run output: print only what matters.
 - Failed push already behaves well: commits locally and prints "re-run to resume". Keep that, add nothing beyond informing.
+
+## Config-defined commands (parked, 2026-12-05)
+- FastAPI-style: the user defines rules and schemas in a YAML config (for example whether the commit message is optional or exists at all), and commands are defined in config rather than embedded in files.
+- patchx becomes a plugin host: commands can call external libraries for precision and customisation.
+- Stance (2026-12-18): patchx stays flexible and minimal. A mandatory service, schema and router layer in every project would be heavy and risks the MCP problem of tools prefilling the context window, so repo-specific additions must be opt-in. Re-runnable checks and investigations lean towards tests and GitHub Actions, not patchx.
