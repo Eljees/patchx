@@ -87,3 +87,8 @@ Deferred features and open questions. Draft: patchx is still being shaped, and a
 - A --force/-f flag skips the prompt. Not recommended.
 - Needs a test set so false positives can be measured.
 - Unproven: the claim that context-based edits reduce retry loops is shallow and has not been demonstrated.
+
+## File-only execution outside a git repo (idea, undecided)
+- A mode where patchx applies file changes only, so it can work outside a git repo.
+- Open question: which git-dependent features survive without a repo (commit, push and anything else that relies on git).
+- Related: the health-checks section currently treats not being in a git repo as an anomaly.
