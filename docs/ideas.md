@@ -72,7 +72,6 @@ Deferred features and open questions. Draft: patchx is still being shaped, and a
 
 ## Run reporting (inform only)
 - Scope decision (2026-12-16): patchx is file editing plus a small git wrapper, not all of git. On git failures (not pushed, connection timed out, etc.) it only informs; git handles recovery. No --pull flag or conflict handling.
-- SKIPPED should carry a reason: already applied, anchor not found, or NEW contains OLD. Seen in use: a replace printed COMMIT_ONLY then SKIPPED while the edit and commit did land, and the output did not say why.
 - Landing line at the end of a run: commit hash, pushed or not (with git one-line reason if not), files touched. Same idea as the health-check end-of-run output: print only what matters.
 - Failed push already behaves well: commits locally and prints "re-run to resume". Keep that, add nothing beyond informing.
 
