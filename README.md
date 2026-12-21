@@ -93,14 +93,7 @@ network errors only; auth/rejected errors fail immediately.
 
 ## Known gaps
 
-- Draft. Exercised in a scratch repo only, not yet on a real project.
-- "Already applied" is a substring check: if `new` (or the appended
-  text) already appears anywhere in the file, the op counts as applied.
-- Line endings are normalized to `\n` on write (CRLF files lose the `\r`).
-- Pushes to the current branch's upstream; no remote/branch options.
-- A shell-form argument starting with `-` is read as a flag; use json.
-- No txt-file input, no anchor-bounded replace, no progress-log hash
-  check yet. See `docs/ideas.md`.
+Tracked as [issues](https://github.com/okureanthonytonny-commits/patchx/issues). Design ideas: [ideas.md](docs/ideas.md).
 
 ## Tests
 
