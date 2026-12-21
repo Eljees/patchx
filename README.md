@@ -78,7 +78,7 @@ are relative to the repo root.
 
 ## Run states
 
-Per op: `SKIPPED` (already in HEAD), `COMMIT_ONLY` (on disk, not in
+Per op: `SKIPPED` (already in HEAD; the line says why), `COMMIT_ONLY` (on disk, not in
 HEAD), `WRITE`, `ABORT`. Per run: `WRITTEN (<hash>: <message>)`,
 `WRITTEN locally (...) but NOT pushed` (commit made, push failed),
 `PUSHED (<n> earlier commit(s))`, `SKIPPED`, or `ABORT: <reason>`.

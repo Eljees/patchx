@@ -215,6 +215,19 @@ class TestGitHandling(PatchxCase):
         self.assertEqual(staged, ["other.txt"])
 
 
+class TestReasons(PatchxCase):
+    def test_skipped_says_why(self):
+        cases = (("alpha", "ALPHA", "(already applied)"),
+                 ("beta", "beta two", "NEW contains OLD"),
+                 ("zzz", "", "OLD not found"))
+        for old, new, why in cases:
+            args = ("replace", "seed.txt", old, new, "-m", "m")
+            self.px(*args)
+            rc, out = self.px(*args)
+            self.assertEqual(rc, 0, out)
+            self.assertIn(why, out)
+
+
 class TestPaths(PatchxCase):
     def test_absolute_path_rerun_is_skipped(self):
         path = os.path.join(self.work, "seed.txt")

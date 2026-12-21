@@ -183,7 +183,13 @@ def plan_op(op, repo, overlay):
             return new in text and (bool(new and found(new)) or not found(text))
 
         if head is not None and applied(head):
-            return "SKIPPED", None, ""
+            if not new:
+                why = "OLD not found: already removed, or a typo"
+            elif found(new):
+                why = "already applied, NEW contains OLD"
+            else:
+                why = "already applied"
+            return "SKIPPED", None, why
         if applied(cur):
             return "COMMIT_ONLY", None, ""
         n = len(re.findall(old, cur, re.M)) if rx else cur.count(old)
@@ -198,7 +204,7 @@ def plan_op(op, repo, overlay):
     if kind == "append":
         t = op["text"].rstrip("\n")
         if head is not None and t in head:
-            return "SKIPPED", None, ""
+            return "SKIPPED", None, "already applied"
         if cur is not None and t in cur:
             return "COMMIT_ONLY", None, ""
         base = cur or ""
@@ -210,7 +216,9 @@ def plan_op(op, repo, overlay):
         return "WRITE", t, ""
     if cur != t:
         return "ABORT", None, "file exists with different content"
-    return ("SKIPPED" if head == t else "COMMIT_ONLY"), None, ""
+    if head == t:
+        return "SKIPPED", None, "already applied"
+    return "COMMIT_ONLY", None, ""
 
 
 def push_with_retry(repo):
