@@ -145,8 +145,19 @@ def load_ops(a):
     return ops, (a.message or msg)
 
 
+def repo_rel(repo, name):
+    full = os.path.join(repo, name)
+    full = os.path.join(os.path.realpath(os.path.dirname(full)),
+                        os.path.basename(full))
+    rel = os.path.relpath(full, os.path.realpath(repo))
+    return None if rel.split(os.sep)[0] == ".." else rel
+
+
 def plan_op(op, repo, overlay):
-    rel = op["file"]
+    rel = repo_rel(repo, op["file"])
+    if rel is None:
+        return "ABORT", None, "path is outside the repo"
+    op["file"] = rel
     path = os.path.join(repo, rel)
     if git(repo, "check-ignore", "-q", "--", rel).returncode == 0:
         return "ABORT", None, "path is gitignored"

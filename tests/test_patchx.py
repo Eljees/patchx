@@ -215,6 +215,23 @@ class TestGitHandling(PatchxCase):
         self.assertEqual(staged, ["other.txt"])
 
 
+class TestPaths(PatchxCase):
+    def test_absolute_path_rerun_is_skipped(self):
+        path = os.path.join(self.work, "seed.txt")
+        args = ("replace", path, "alpha", "ALPHA", "-m", "m")
+        self.px(*args)
+        rc, out = self.px(*args)
+        self.assertEqual(rc, 0, out)
+        self.assertNotIn("COMMIT_ONLY", out)
+        self.assertIn("SKIPPED", out)
+
+    def test_path_outside_repo_aborts(self):
+        rc, out = self.px("create", "../out.txt", "x", "-m", "m")
+        self.assertEqual(rc, 1, out)
+        self.assertIn("outside the repo", out)
+        self.assertFalse(os.path.exists(os.path.join(self.tmp, "out.txt")))
+
+
 class TestEncoding(PatchxCase):
     def test_utf8_content_under_c_locale(self):
         dash = "\u2014"

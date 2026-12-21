@@ -105,7 +105,8 @@ push.
 - The tool never deletes its own input; a `--file` json stays where it is.
 - The repo root is resolved with `git rev-parse --show-toplevel` from
   `--repo` (default: current directory); paths in ops are relative to
-  that root, so patchx works from any subdirectory.
+  that root, so patchx works from any subdirectory. Absolute paths inside
+  the repo are converted to root-relative; a path outside it is an `ABORT`.
 - A path that `git check-ignore` reports as ignored is an `ABORT` at
   plan time, before anything is written.
 - File and git I/O is UTF-8 regardless of locale.
