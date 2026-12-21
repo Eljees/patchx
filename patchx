@@ -169,7 +169,7 @@ def plan_op(op, repo, overlay):
             return bool(re.search(old, text, re.M)) if rx else old in text
 
         def applied(text):
-            return (new in text) if new else (not found(text))
+            return new in text and (bool(new and found(new)) or not found(text))
 
         if head is not None and applied(head):
             return "SKIPPED", None, ""

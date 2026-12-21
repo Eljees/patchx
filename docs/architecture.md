@@ -58,9 +58,10 @@ the working file on disk and `git show HEAD:<file>`.
 but a commit that failed (for example a missing git identity), instead
 of reporting `SKIPPED` forever.
 
-An op counts as "already applied" by substring check on `new` (replace)
-or `text` (append). A replace with empty `new` counts as applied when
-`old` no longer matches.
+A replace counts as "already applied" when `new` is present and either
+`old` no longer matches or `new` itself contains `old`. With empty `new`,
+only `old` no longer matching counts. An append counts as applied by
+substring check on `text`.
 
 ## Multi-op runs
 

@@ -79,6 +79,11 @@ class TestOps(PatchxCase):
         self.assertIn("SKIPPED", out)
         self.assertEqual(self.local_count(), 2)
 
+    def test_replace_new_inside_old_is_applied(self):
+        rc, out = self.px("replace", "seed.txt", "alpha", "alph", "-m", "m")
+        self.assertEqual(rc, 0, out)
+        self.assertEqual(self.read("seed.txt"), "alph\nbeta\n")
+
     def test_commit_only_resumes(self):
         self.write("seed.txt", "ALPHA\nbeta\n")
         rc, out = self.px("replace", "seed.txt", "alpha", "ALPHA", "-m", "m1")
