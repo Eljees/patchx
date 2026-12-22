@@ -1,0 +1,13 @@
+{
+  "date": "2026-12-22",
+  "head": "5fd649d",
+  "items": [
+    {
+      "topics": ["append", "skipped"],
+      "tags": ["bug", "fix"],
+      "conclusion": "Append matches complete line blocks in HEAD and on disk rather than substrings",
+      "refs": ["#13"]
+    }
+  ],
+  "next": []
+}
