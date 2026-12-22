@@ -1,13 +1,39 @@
 {
   "date": "2026-12-22",
-  "head": "5fd649d",
+  "head": "071fea0",
   "items": [
+    {"topics": ["summaries"], "tags": ["docs", "fix"],
+     "conclusion": "CONTRIBUTING.md now says the summary index is not built",
+     "refs": ["#14", "071fea0"]},
+    {"topics": ["scope", "errors"], "tags": ["feat", "decision"],
+     "conclusion": "patchx is mainly an editor; git errors are shown, with extra info at most",
+     "refs": ["#16", "#18"]},
+    {"topics": ["errors", "recovery"], "tags": ["feat", "idea"],
+     "conclusion": "Failure points should be reversible and runs resumable",
+     "refs": ["#18"]},
+    {"topics": ["logging"], "tags": ["feat", "idea"],
+     "conclusion": "Each run should be logged outside the project repo",
+     "refs": ["#16"]},
+    {"topics": ["errors", "docs"], "tags": ["docs", "idea"],
+     "conclusion": "Run process, failure points and leftover doc gaps are tracked in one issue",
+     "refs": ["#17"]},
+    {"topics": ["issues"], "tags": ["chore", "decision"],
+     "conclusion": "Useful but rarely needed items stay as issues until there is free time"},
     {
-      "topics": ["append", "skipped"],
-      "tags": ["bug", "fix"],
+      "topics": [
+        "append",
+        "skipped"
+      ],
+      "tags": [
+        "bug",
+        "fix"
+      ],
       "conclusion": "Append matches complete line blocks in HEAD and on disk rather than substrings",
-      "refs": ["#13"]
+      "refs": [
+        "#13",
+        "#15"
+      ]
     }
   ],
-  "next": []
+  "next": ["Review PR #15 (fixes #13); it adds a summary file with this same name"]
 }

@@ -30,15 +30,6 @@ One file per session: `session_summaries/session-YYYY-MM-DD.json`
 - Task status lives in GitHub issues, not here.
 
 ## Index
-`session_summaries/index.json` maps keys to session dates:
+Not built yet: there is no `session_summaries/index.json` (see [#14](https://github.com/okureanthonytonny-commits/patchx/issues/14)).
 
-~~~
-{
-  "topics": {"skipped": ["2026-12-21"]},
-  "tags": {"bug": ["2026-12-21"], "fix": ["2026-12-21"]}
-}
-~~~
-
-It is generated from the summaries, never edited by hand.
-
-At session start, read the index and the latest summary. Open others only by key, and read `conclusion` before `detail`.
+At session start, read the latest summary, and read `conclusion` before `detail`.
